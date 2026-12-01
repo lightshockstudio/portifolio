@@ -1,4 +1,4 @@
-// Edite aqui os títulos e legendas curtas de cada imagem
+// m
 const casesData = [
   {
     src: "captura 1.png",
@@ -75,7 +75,7 @@ function nextMain() {
   selectCase(next);
 }
 
-/* Efeito Liquid Ripple + Abertura do Lightbox */
+/* ghtbox */
 function createLiquidRipple(event, btn) {
   const rect = btn.getBoundingClientRect();
   const size = Math.max(rect.width, rect.height);
@@ -116,7 +116,7 @@ function triggerLiquidOpen(event, btnElement) {
   }, 240);
 }
 
-/* Lightbox (Tela Cheia) */
+/* tela Cheia) */
 const lightbox = document.getElementById("lightbox");
 const lbImg = document.getElementById("lb-img");
 const lbStage = document.getElementById("lb-stage");
