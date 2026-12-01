@@ -2,33 +2,33 @@
 const casesData = [
   {
     src: "captura 1.png",
-    tag: "SEO Médico & Conteúdo",
-    title: "1º lugar no Google para buscas de alta intenção",
-    desc: "Estruturação completa de páginas clínicas e artigos otimizados, alcançando o topo das pesquisas sem depender de anúncios."
+    tag: "Resultado em 12 Meses",
+    title: "124 mil cliques e 29,3 mi de impressões no Google",
+    desc: "Crescimento contínuo ao longo de 1 ano, transformando buscas de sintomas e tratamentos em fluxo diário de pacientes para a clínica"
   },
   {
     src: "captura 2.png",
-    tag: "Crescimento de Acessos",
-    title: "Escalabilidade de visitas em especialidade médica",
-    desc: "Arquitetura de informação limpa e carregamento ultrarrápido no celular, elevando o volume diário de pacientes."
+    tag: "Desempenho Trimestral",
+    title: "9,29 milhões de visualizações no Google em 3 meses",
+    desc: "Páginas otimizadas para dúvidas reais de pacientes superando 1 milhão de impressões cada e mantendo presença constante"
   },
   {
     src: "captura 3.png",
-    tag: "Autoridade Clínica",
-    title: "Domínio nas pesquisas de sintomas e tratamentos",
-    desc: "Otimização técnica de conteúdo médico seguindo as diretrizes do Google, gerando autoridade constante."
+    tag: "28 Dias • Previsibilidade Mensal",
+    title: "17,3 mil cliques e 3,66 mi de impressões no mês",
+    desc: "Tráfego recorrente e qualificado todos os meses, com páginas específicas superando 6.500 acessos orgânicos"
   },
   {
     src: "captura 4.png",
-    tag: "Performance & Conversão",
-    title: "Estrutura otimizada para agendamento no mobile",
-    desc: "Layout sob medida para o paciente que pesquisa pelo celular e precisa agendar rapidamente."
+    tag: "Páginas Ranqueadas",
+    title: "Dezenas de artigos médicos dominando a 1ª página",
+    desc: "Páginas individuais ultrapassando 28 mil acessos e 6 milhões de impressões no ano, posicionadas entre os primeiros resultados para sintomas e tratamentos"
   },
   {
     src: "captura 5.png",
-    tag: "Resultado Consolidado",
-    title: "Presença digital sólida e previsível",
-    desc: "Acompanhamento contínuo no Search Console, garantindo estabilidade de posicionamento ao longo dos meses."
+    tag: "Google AI Overview",
+    title: "Referência médica recomendada no topo do Google AI",
+    desc: "Estrutura de conteúdo otimizada para ser lida e recomendada tanto nos links tradicionais quanto nas respostas geradas pela IA"
   }
 ];
 
