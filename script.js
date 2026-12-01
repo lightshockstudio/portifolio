@@ -6,7 +6,6 @@ const slides = Array.from(cards).map(card => ({
 
 let currentIndex = 0;
 let isZoomed = false;
-let touchStartX = 0;
 
 const lightbox = document.getElementById('lightbox');
 const lbImg = document.getElementById('lb-img');
@@ -22,6 +21,8 @@ function openLightbox(index) {
   lightbox.classList.add('active');
   lightbox.setAttribute('aria-hidden', 'false');
   document.body.style.overflow = 'hidden';
+  lbStage.scrollLeft = 0;
+  lbStage.scrollTop = 0;
 }
 
 function closeLightbox() {
@@ -36,6 +37,8 @@ function updateLightbox() {
   lbImg.src = item.src;
   lbCounter.textContent = `${currentIndex + 1} / ${slides.length}`;
   lbCaption.textContent = item.title;
+  lbStage.scrollLeft = 0;
+  lbStage.scrollTop = 0;
 }
 
 function changeSlide(step) {
@@ -47,40 +50,19 @@ function changeSlide(step) {
 function toggleZoom() {
   isZoomed = !isZoomed;
   lbStage.classList.toggle('zoomed', isZoomed);
-  lbZoomBtn.textContent = isZoomed ? 'Zoom -' : 'Zoom +';
+  lbZoomBtn.textContent = isZoomed ? 'Reduzir -' : 'Aproximar +';
 }
 
 function resetZoom() {
   isZoomed = false;
   lbStage.classList.remove('zoomed');
-  lbZoomBtn.textContent = 'Zoom +';
+  lbZoomBtn.textContent = 'Aproximar +';
 }
 
-function handleStageClick(e) {
-  if (e.target === lbImg) {
-    toggleZoom();
-  } else if (e.target === lbStage && !isZoomed) {
-    closeLightbox();
-  }
-}
-
-// Teclado (ESC e Setas)
+// Navegação limpa apenas pelo teclado (ESC e Setas)
 document.addEventListener('keydown', (e) => {
   if (!lightbox.classList.contains('active')) return;
   if (e.key === 'Escape') closeLightbox();
   if (e.key === 'ArrowRight') changeSlide(1);
   if (e.key === 'ArrowLeft') changeSlide(-1);
 });
-
-// Swipe no celular para trocar imagem (quando não estiver com zoom)
-lbStage.addEventListener('touchstart', (e) => {
-  touchStartX = e.changedTouches[0].screenX;
-}, { passive: true });
-
-lbStage.addEventListener('touchend', (e) => {
-  if (isZoomed) return;
-  const diff = e.changedTouches[0].screenX - touchStartX;
-  if (Math.abs(diff) > 50) {
-    changeSlide(diff < 0 ? 1 : -1);
-  }
-}, { passive: true });
