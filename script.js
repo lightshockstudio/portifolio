@@ -35,6 +35,7 @@ const casesData = [
 let currentSlide = 0;
 let isZoomed = false;
 
+const heroStage = document.getElementById("hero-stage");
 const mainImg = document.getElementById("main-img");
 const mainCounter = document.getElementById("main-counter");
 const mainTag = document.getElementById("main-tag");
@@ -43,18 +44,25 @@ const mainDesc = document.getElementById("main-desc");
 const thumbCards = document.querySelectorAll(".thumb-card");
 
 function selectCase(index) {
+  if (index === currentSlide && mainImg.getAttribute("src") === casesData[index].src) return;
   currentSlide = index;
   const item = casesData[index];
 
-  mainImg.src = item.src;
-  mainCounter.textContent = `0${index + 1} / 0${casesData.length}`;
-  mainTag.textContent = item.tag;
-  mainTitle.textContent = item.title;
-  mainDesc.textContent = item.desc;
+  heroStage.classList.add("is-switching");
 
-  thumbCards.forEach((card, i) => {
-    card.classList.toggle("active", i === index);
-  });
+  setTimeout(() => {
+    mainImg.src = item.src;
+    mainCounter.textContent = `0${index + 1} / 0${casesData.length}`;
+    mainTag.textContent = item.tag;
+    mainTitle.textContent = item.title;
+    mainDesc.textContent = item.desc;
+
+    thumbCards.forEach((card, i) => {
+      card.classList.toggle("active", i === index);
+    });
+
+    heroStage.classList.remove("is-switching");
+  }, 140);
 }
 
 function prevMain() {
@@ -67,7 +75,48 @@ function nextMain() {
   selectCase(next);
 }
 
-/* Lightbox (Tela Cheia Limpa) */
+/* Efeito Liquid Ripple + Abertura do Lightbox */
+function createLiquidRipple(event, btn) {
+  const rect = btn.getBoundingClientRect();
+  const size = Math.max(rect.width, rect.height);
+  const ripple = document.createElement("span");
+  ripple.className = "liquid-ripple";
+  ripple.style.width = `${size}px`;
+  ripple.style.height = `${size}px`;
+
+  const clientX = event.clientX || rect.left + rect.width / 2;
+  const clientY = event.clientY || rect.top + rect.height / 2;
+
+  ripple.style.left = `${clientX - rect.left - size / 2}px`;
+  ripple.style.top = `${clientY - rect.top - size / 2}px`;
+
+  btn.appendChild(ripple);
+  btn.classList.remove("liquid-pop");
+  void btn.offsetWidth; // reinicia animação
+  btn.classList.add("liquid-pop");
+
+  setTimeout(() => ripple.remove(), 700);
+}
+
+function triggerLiquidOpen(event, btnElement) {
+  if (event) event.stopPropagation();
+
+  const targetBtn = btnElement || document.getElementById("view-img-btn");
+  if (targetBtn && event) {
+    createLiquidRipple(event, targetBtn);
+  }
+
+  heroStage.classList.add("liquid-burst");
+
+  setTimeout(() => {
+    openLightbox(currentSlide);
+    setTimeout(() => {
+      heroStage.classList.remove("liquid-burst");
+    }, 250);
+  }, 240);
+}
+
+/* Lightbox (Tela Cheia) */
 const lightbox = document.getElementById("lightbox");
 const lbImg = document.getElementById("lb-img");
 const lbStage = document.getElementById("lb-stage");
