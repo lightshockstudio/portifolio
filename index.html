@@ -23,22 +23,35 @@
         <span class="case-counter" id="main-counter">01 / 05</span>
       </div>
 
-      <!-- Palco da Imagem com Zoom Inicial e Texto Sobreposto -->
-      <div class="hero-stage" onclick="openLightbox(currentSlide)">
+      <!-- Palco da Imagem com Texto Sobreposto e Barra Liquid Glass Flutuante -->
+      <div class="hero-stage" id="hero-stage" onclick="triggerLiquidOpen(event)">
         <img id="main-img" src="captura 1.png" alt="Resultado de busca e tráfego orgânico">
         
         <div class="hero-overlay">
-          <span class="case-tag" id="main-tag">SEO Médico & Conteúdo</span>
-          <h1 id="main-title">1º lugar no Google para buscas de alta intenção</h1>
-          <p id="main-desc">Estruturação completa de páginas clínicas e artigos otimizados, alcançando o topo das pesquisas sem depender de anúncios.</p>
-        </div>
-      </div>
+          <div class="hero-copy" id="hero-copy">
+            <span class="case-tag" id="main-tag">SEO Médico & Conteúdo</span>
+            <h1 id="main-title">1º lugar no Google para buscas de alta intenção</h1>
+            <p id="main-desc">Estruturação completa de páginas clínicas e artigos otimizados, alcançando o topo das pesquisas sem depender de anúncios.</p>
+          </div>
 
-      <!-- Barra de Controles Rápidos -->
-      <div class="showcase-bar">
-        <button class="ctrl-btn" onclick="prevMain()">&#8592; Anterior</button>
-        <button class="ctrl-btn ctrl-primary" onclick="openLightbox(currentSlide)">Ver imagem limpa ⤢</button>
-        <button class="ctrl-btn" onclick="nextMain()">Próximo &#8594;</button>
+          <!-- Barra Transparente com Botões Liquid Glass -->
+          <div class="showcase-bar" onclick="event.stopPropagation()">
+            <button class="glass-btn" onclick="prevMain()">
+              <span class="glass-shine"></span>
+              &#8592; Anterior
+            </button>
+
+            <button class="glass-btn glass-btn-center" id="view-img-btn" onclick="triggerLiquidOpen(event, this)">
+              <span class="glass-shine"></span>
+              Ver imagem ⤢
+            </button>
+
+            <button class="glass-btn" onclick="nextMain()">
+              <span class="glass-shine"></span>
+              Próximo &#8594;
+            </button>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -112,18 +125,18 @@
         <span class="lb-hint-mobile">Arraste para os lados para ler</span>
       </div>
       <div class="lb-actions">
-        <button class="lb-btn" id="lb-zoom-btn" onclick="toggleZoom()">Aproximar +</button>
-        <button class="lb-btn lb-btn-close" onclick="closeLightbox()">Fechar ✕</button>
+        <button class="glass-btn lb-glass-sm" id="lb-zoom-btn" onclick="toggleZoom()">Aproximar +</button>
+        <button class="glass-btn lb-glass-sm" onclick="closeLightbox()">Fechar ✕</button>
       </div>
     </div>
 
     <div class="lb-stage" id="lb-stage">
-      <img id="lb-img" src="" alt="Visualização limpa">
+      <img id="lb-img" src="" alt="Visualização">
     </div>
 
     <div class="lb-bottombar">
-      <button class="lb-nav-btn" onclick="changeLbSlide(-1)">&#8592; Anterior</button>
-      <button class="lb-nav-btn" onclick="changeLbSlide(1)">Próxima &#8594;</button>
+      <button class="glass-btn" onclick="changeLbSlide(-1)">&#8592; Anterior</button>
+      <button class="glass-btn" onclick="changeLbSlide(1)">Próxima &#8594;</button>
     </div>
   </div>
 
