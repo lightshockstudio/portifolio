@@ -68,7 +68,7 @@ main {
   box-shadow: 0 22px 48px rgba(0, 0, 0, 0.5);
 }
 
-/* Barra macOS */
+/* mac */
 .browser-bar {
   display: flex;
   align-items: center;
@@ -124,13 +124,13 @@ main {
   opacity: 0.35;
 }
 
-/* Efeito líquido na imagem ao abrir */
+/* Efeitinho */
 .hero-stage.liquid-burst img {
   transform: scale(1.13);
   filter: brightness(1.08) contrast(1.04);
 }
 
-/* Overlay com Degradê + Barra Transparente Flutuante */
+/* Overlay lol */
 .hero-overlay {
   position: absolute;
   inset: 0;
@@ -192,7 +192,7 @@ main {
   text-shadow: 0 1px 8px rgba(0, 0, 0, 0.8);
 }
 
-/* Barra Totalmente Transparente Flutuando sobre a Imagem */
+/* Barra  */
 .showcase-bar {
   display: flex;
   align-items: center;
@@ -204,7 +204,7 @@ main {
   pointer-events: auto;
 }
 
-/* Botões Estilo Liquid Glass */
+/* Butao */
 .glass-btn {
   position: relative;
   overflow: hidden;
@@ -221,7 +221,7 @@ main {
   color: #ffffff;
   cursor: pointer;
 
-  /* Camada de Vidro Translúcido + Refração */
+  /* Camadas */
   background: linear-gradient(
     135deg,
     rgba(255, 255, 255, 0.22) 0%,
@@ -231,12 +231,12 @@ main {
   backdrop-filter: blur(18px) saturate(180%);
   -webkit-backdrop-filter: blur(18px) saturate(180%);
 
-  /* Borda Especular de Vidro */
+  /* Borda */
   border: 1px solid rgba(255, 255, 255, 0.28);
   border-top-color: rgba(255, 255, 255, 0.55);
   border-left-color: rgba(255, 255, 255, 0.4);
 
-  /* Profundidade e Reflexo Interno */
+  /* Profund */
   box-shadow:
     0 8px 24px rgba(0, 0, 0, 0.35),
     inset 0 1px 1px rgba(255, 255, 255, 0.45),
@@ -249,7 +249,7 @@ main {
     box-shadow 0.25s ease;
 }
 
-/* Destaque sutil no botão central "Ver imagem" */
+/* Destaques" */
 .glass-btn-center {
   padding: 11px 24px;
   background: linear-gradient(
@@ -262,7 +262,7 @@ main {
   border-top-color: rgba(255, 255, 255, 0.75);
 }
 
-/* Reflexo deslizante de luz no vidro */
+/* Reflexos */
 .glass-shine {
   position: absolute;
   top: 0;
@@ -296,7 +296,7 @@ main {
   transform: scale(0.95);
 }
 
-/* Onda líquida interna ao clicar */
+/* Ondas */
 .liquid-ripple {
   position: absolute;
   border-radius: 50%;
@@ -325,7 +325,7 @@ main {
   }
 }
 
-/* Animação elástica de gota no botão clicado */
+/* Animaçao */
 .glass-btn.liquid-pop {
   animation: liquidPop 0.48s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
@@ -426,7 +426,7 @@ footer {
   color: #9ca3af;
 }
 
-/* Lightbox (Tela Cheia com entrada líquida suave) */
+/* Lightbox  */
 .lightbox {
   position: fixed;
   inset: 0;
