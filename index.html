@@ -9,187 +9,124 @@
 <body>
 
   <header>
-    <div class="header-glow"></div>
-    <div class="container">
-      <div class="brand-badge">
-        <span class="dot"></span>
-        Lightshock Studio
-      </div>
-      <h1>Sites médicos e posicionamento orgânico no Google</h1>
-      <p>Engenharia web sob medida para clínicas e especialistas: velocidade máxima, design sobrio e estratégias de SEO que colocam seu consultório no topo das buscas.</p>
+    <div class="container header-inner">
+      <div class="brand">LIGHTSHOCK STUDIO</div>
+      <span class="header-sub">Web & SEO Médico</span>
     </div>
   </header>
 
   <main class="container">
-    <div class="case-list">
+    <!-- Vitrine Principal (já carrega na 1ª imagem) -->
+    <section class="showcase">
+      <div class="showcase-media" onclick="openLightbox(currentSlide)">
+        <div class="browser-bar">
+          <div class="browser-dots"><span></span><span></span><span></span></div>
+        </div>
+        <div class="image-stage">
+          <img id="main-img" src="captura 1.png" alt="Resultado de busca e tráfego orgânico">
+        </div>
+      </div>
 
-      <!-- ITEM 1 -->
-      <article class="case-card">
-        <div class="browser-frame" onclick="openLightbox(0)">
-          <div class="browser-bar">
-            <div class="browser-dots"><span></span><span></span><span></span></div>
-            <div class="browser-url">search.google.com — Relatório de Desempenho</div>
-            <div class="browser-expand">Inspecionar ⤢</div>
+      <div class="showcase-details">
+        <div class="case-meta">
+          <span class="case-counter" id="main-counter">01 / 05</span>
+          <span class="case-tag" id="main-tag">SEO Médico & Conteúdo</span>
+        </div>
+
+        <h1 id="main-title">1º lugar no Google para buscas de alta intenção</h1>
+        <p id="main-desc">Exemplo de texto explicativo: estruturação completa de páginas clínicas e artigos otimizados, alcançando o topo das pesquisas sem depender exclusivamente de anúncios pagos.</p>
+
+        <div class="case-metrics" id="main-metrics">
+          <div class="metric">
+            <strong>Top 1</strong>
+            <span>Posição no Google</span>
           </div>
-          <div class="case-image-wrap">
-            <img src="captura 1.png" alt="Resultado de busca e tráfego orgânico - Caso 1">
+          <div class="metric">
+            <strong>100% Orgânico</strong>
+            <span>Tráfego qualificado</span>
           </div>
         </div>
 
-        <div class="case-info">
-          <div class="case-header-meta">
-            <span class="case-number">01</span>
-            <span class="case-tag">SEO Médico & Conteúdo</span>
-          </div>
-          <h2>1º lugar no Google para buscas de alta intenção</h2>
-          <p>Exemplo de texto explicativo: estruturação completa de páginas clínicas e artigos otimizados, alcançando o topo das pesquisas sem depender exclusivamente de anúncios pagos.</p>
-          <div class="case-metrics">
-            <div class="metric">
-              <strong>Top 1</strong>
-              <span>Posição no Google</span>
-            </div>
-            <div class="metric">
-              <strong>100% Orgânico</strong>
-              <span>Tráfego qualificado</span>
-            </div>
-          </div>
+        <div class="showcase-controls">
+          <button class="ctrl-btn" onclick="prevMain()">&#8592; Anterior</button>
+          <button class="ctrl-btn" onclick="nextMain()">Próximo &#8594;</button>
+          <button class="ctrl-btn ctrl-expand" onclick="openLightbox(currentSlide)">Tela cheia ⤢</button>
         </div>
-      </article>
+      </div>
+    </section>
 
-      <!-- ITEM 2 -->
-      <article class="case-card">
-        <div class="browser-frame" onclick="openLightbox(1)">
-          <div class="browser-bar">
-            <div class="browser-dots"><span></span><span></span><span></span></div>
-            <div class="browser-url">search.google.com — Relatório de Desempenho</div>
-            <div class="browser-expand">Inspecionar ⤢</div>
-          </div>
-          <div class="case-image-wrap">
-            <img src="captura 2.png" alt="Desempenho de páginas médicas - Caso 2" loading="lazy">
-          </div>
-        </div>
+    <!-- Seletor de Miniaturas (Thumbnails) -->
+    <section class="thumbs-section">
+      <div class="thumbs-header">
+        <span>Todos os resultados</span>
+        <span class="thumbs-hint">Selecione para visualizar</span>
+      </div>
 
-        <div class="case-info">
-          <div class="case-header-meta">
-            <span class="case-number">02</span>
-            <span class="case-tag">Crescimento de Acessos</span>
+      <div class="thumbs-grid" id="thumbs-grid">
+        <button class="thumb-card active" onclick="selectCase(0)">
+          <div class="thumb-img-box">
+            <img src="captura 1.png" alt="Caso 01">
           </div>
-          <h2>Escalabilidade de visitas em especialidade médica</h2>
-          <p>Exemplo de texto explicativo: arquitetura de informação limpa e carregamento ultrarrápido no celular, elevando o volume de pacientes encontrando a clínica todos os dias.</p>
-          <div class="case-metrics">
-            <div class="metric">
-              <strong>+300%</strong>
-              <span>Cliques orgânicos</span>
-            </div>
-            <div class="metric">
-              <strong>&lt; 1s</strong>
-              <span>Tempo de abertura</span>
-            </div>
+          <div class="thumb-info">
+            <span class="thumb-num">01</span>
+            <span class="thumb-label">Top 1 no Google</span>
           </div>
-        </div>
-      </article>
+        </button>
 
-      <!-- ITEM 3 -->
-      <article class="case-card">
-        <div class="browser-frame" onclick="openLightbox(2)">
-          <div class="browser-bar">
-            <div class="browser-dots"><span></span><span></span><span></span></div>
-            <div class="browser-url">search.google.com — Relatório de Desempenho</div>
-            <div class="browser-expand">Inspecionar ⤢</div>
+        <button class="thumb-card" onclick="selectCase(1)">
+          <div class="thumb-img-box">
+            <img src="captura 2.png" alt="Caso 02" loading="lazy">
           </div>
-          <div class="case-image-wrap">
-            <img src="captura 3.png" alt="Ranqueamento de artigos médicos - Caso 3" loading="lazy">
+          <div class="thumb-info">
+            <span class="thumb-num">02</span>
+            <span class="thumb-label">Crescimento Orgânico</span>
           </div>
-        </div>
+        </button>
 
-        <div class="case-info">
-          <div class="case-header-meta">
-            <span class="case-number">03</span>
-            <span class="case-tag">Autoridade Clínica</span>
+        <button class="thumb-card" onclick="selectCase(2)">
+          <div class="thumb-img-box">
+            <img src="captura 3.png" alt="Caso 03" loading="lazy">
           </div>
-          <h2>Domínio nas pesquisas de sintomas e tratamentos</h2>
-          <p>Exemplo de texto explicativo: produção e otimização técnica de conteúdo médico seguindo as diretrizes de qualidade do Google, gerando autoridade constante.</p>
-          <div class="case-metrics">
-            <div class="metric">
-              <strong>1ª Página</strong>
-              <span>Múltiplas palavras-chave</span>
-            </div>
+          <div class="thumb-info">
+            <span class="thumb-num">03</span>
+            <span class="thumb-label">Autoridade Clínica</span>
           </div>
-        </div>
-      </article>
+        </button>
 
-      <!-- ITEM 4 -->
-      <article class="case-card">
-        <div class="browser-frame" onclick="openLightbox(3)">
-          <div class="browser-bar">
-            <div class="browser-dots"><span></span><span></span><span></span></div>
-            <div class="browser-url">search.google.com — Relatório de Desempenho</div>
-            <div class="browser-expand">Inspecionar ⤢</div>
+        <button class="thumb-card" onclick="selectCase(3)">
+          <div class="thumb-img-box">
+            <img src="captura 4.png" alt="Caso 04" loading="lazy">
           </div>
-          <div class="case-image-wrap">
-            <img src="captura 4.png" alt="Performance técnica e SEO - Caso 4" loading="lazy">
+          <div class="thumb-info">
+            <span class="thumb-num">04</span>
+            <span class="thumb-label">Performance Mobile</span>
           </div>
-        </div>
+        </button>
 
-        <div class="case-info">
-          <div class="case-header-meta">
-            <span class="case-number">04</span>
-            <span class="case-tag">Performance & Conversão</span>
+        <button class="thumb-card" onclick="selectCase(4)">
+          <div class="thumb-img-box">
+            <img src="captura 5.png" alt="Caso 05" loading="lazy">
           </div>
-          <h2>Estrutura otimizada para agendamento no mobile</h2>
-          <p>Exemplo de texto explicativo: layout sob medida pensado para o paciente que pesquisa pelo celular e precisa encontrar informações claras e agendar rapidamente.</p>
-          <div class="case-metrics">
-            <div class="metric">
-              <strong>99/100</strong>
-              <span>Nota de performance</span>
-            </div>
+          <div class="thumb-info">
+            <span class="thumb-num">05</span>
+            <span class="thumb-label">Fluxo Constante</span>
           </div>
-        </div>
-      </article>
-
-      <!-- ITEM 5 -->
-      <article class="case-card">
-        <div class="browser-frame" onclick="openLightbox(4)">
-          <div class="browser-bar">
-            <div class="browser-dots"><span></span><span></span><span></span></div>
-            <div class="browser-url">search.google.com — Relatório de Desempenho</div>
-            <div class="browser-expand">Inspecionar ⤢</div>
-          </div>
-          <div class="case-image-wrap">
-            <img src="captura 5.png" alt="Métricas de resultado - Caso 5" loading="lazy">
-          </div>
-        </div>
-
-        <div class="case-info">
-          <div class="case-header-meta">
-            <span class="case-number">05</span>
-            <span class="case-tag">Resultado Consolidado</span>
-          </div>
-          <h2>Presença digital sólida e previsível</h2>
-          <p>Exemplo de texto explicativo: acompanhamento contínuo de métricas reais no Search Console, garantindo estabilidade de posicionamento ao longo dos meses.</p>
-          <div class="case-metrics">
-            <div class="metric">
-              <strong>Constante</strong>
-              <span>Fluxo de pacientes</span>
-            </div>
-          </div>
-        </div>
-      </article>
-
-    </div>
+        </button>
+      </div>
+    </section>
   </main>
 
   <footer>
     <div class="container">
-      <strong>Lightshock Studio</strong> — Desenvolvimento Web & SEO de Alta Performance para Medicina
+      Lightshock Studio — Desenvolvimento Web & SEO Médico
     </div>
   </footer>
 
-  <!-- Lightbox Modal Otimizado para Prints Retangulares -->
+  <!-- Lightbox Modal (Tela cheia para leitura detalhada) -->
   <div class="lightbox" id="lightbox" aria-hidden="true">
     <div class="lb-topbar">
       <div class="lb-status">
-        <span id="lb-counter">1 / 5</span>
+        <span id="lb-counter">01 / 05</span>
         <span class="lb-hint-mobile">Arraste para os lados para ler o gráfico</span>
       </div>
       <div class="lb-actions">
@@ -203,9 +140,9 @@
     </div>
 
     <div class="lb-bottombar">
-      <button class="lb-nav-btn" onclick="changeSlide(-1)">&#8592; Anterior</button>
+      <button class="lb-nav-btn" onclick="changeLbSlide(-1)">&#8592; Anterior</button>
       <div class="lb-caption" id="lb-caption"></div>
-      <button class="lb-nav-btn" onclick="changeSlide(1)">Próxima &#8594;</button>
+      <button class="lb-nav-btn" onclick="changeLbSlide(1)">Próxima &#8594;</button>
     </div>
   </div>
 
