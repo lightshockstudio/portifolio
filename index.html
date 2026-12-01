@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Lightshock Studio — Portfólio & Resultados</title>
+  <title>Lightshock Studio — Portfólio</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -16,52 +16,34 @@
   </header>
 
   <main class="container">
-    <!-- Vitrine Principal (já carrega na 1ª imagem) -->
+    <!-- Vitrine Principal Imersiva -->
     <section class="showcase">
-      <div class="showcase-media" onclick="openLightbox(currentSlide)">
-        <div class="browser-bar">
-          <div class="browser-dots"><span></span><span></span><span></span></div>
-        </div>
-        <div class="image-stage">
-          <img id="main-img" src="captura 1.png" alt="Resultado de busca e tráfego orgânico">
+      <div class="browser-bar">
+        <div class="browser-dots"><span></span><span></span><span></span></div>
+        <span class="case-counter" id="main-counter">01 / 05</span>
+      </div>
+
+      <!-- Palco da Imagem com Zoom Inicial e Texto Sobreposto -->
+      <div class="hero-stage" onclick="openLightbox(currentSlide)">
+        <img id="main-img" src="captura 1.png" alt="Resultado de busca e tráfego orgânico">
+        
+        <div class="hero-overlay">
+          <span class="case-tag" id="main-tag">SEO Médico & Conteúdo</span>
+          <h1 id="main-title">1º lugar no Google para buscas de alta intenção</h1>
+          <p id="main-desc">Estruturação completa de páginas clínicas e artigos otimizados, alcançando o topo das pesquisas sem depender de anúncios.</p>
         </div>
       </div>
 
-      <div class="showcase-details">
-        <div class="case-meta">
-          <span class="case-counter" id="main-counter">01 / 05</span>
-          <span class="case-tag" id="main-tag">SEO Médico & Conteúdo</span>
-        </div>
-
-        <h1 id="main-title">1º lugar no Google para buscas de alta intenção</h1>
-        <p id="main-desc">Exemplo de texto explicativo: estruturação completa de páginas clínicas e artigos otimizados, alcançando o topo das pesquisas sem depender exclusivamente de anúncios pagos.</p>
-
-        <div class="case-metrics" id="main-metrics">
-          <div class="metric">
-            <strong>Top 1</strong>
-            <span>Posição no Google</span>
-          </div>
-          <div class="metric">
-            <strong>100% Orgânico</strong>
-            <span>Tráfego qualificado</span>
-          </div>
-        </div>
-
-        <div class="showcase-controls">
-          <button class="ctrl-btn" onclick="prevMain()">&#8592; Anterior</button>
-          <button class="ctrl-btn" onclick="nextMain()">Próximo &#8594;</button>
-          <button class="ctrl-btn ctrl-expand" onclick="openLightbox(currentSlide)">Tela cheia ⤢</button>
-        </div>
+      <!-- Barra de Controles Rápidos -->
+      <div class="showcase-bar">
+        <button class="ctrl-btn" onclick="prevMain()">&#8592; Anterior</button>
+        <button class="ctrl-btn ctrl-primary" onclick="openLightbox(currentSlide)">Ver imagem limpa ⤢</button>
+        <button class="ctrl-btn" onclick="nextMain()">Próximo &#8594;</button>
       </div>
     </section>
 
-    <!-- Seletor de Miniaturas (Thumbnails) -->
+    <!-- Seletor de Miniaturas -->
     <section class="thumbs-section">
-      <div class="thumbs-header">
-        <span>Todos os resultados</span>
-        <span class="thumbs-hint">Selecione para visualizar</span>
-      </div>
-
       <div class="thumbs-grid" id="thumbs-grid">
         <button class="thumb-card active" onclick="selectCase(0)">
           <div class="thumb-img-box">
@@ -122,12 +104,12 @@
     </div>
   </footer>
 
-  <!-- Lightbox Modal (Tela cheia para leitura detalhada) -->
+  <!-- Lightbox Modal (Visualização 100% Limpa) -->
   <div class="lightbox" id="lightbox" aria-hidden="true">
     <div class="lb-topbar">
       <div class="lb-status">
         <span id="lb-counter">01 / 05</span>
-        <span class="lb-hint-mobile">Arraste para os lados para ler o gráfico</span>
+        <span class="lb-hint-mobile">Arraste para os lados para ler</span>
       </div>
       <div class="lb-actions">
         <button class="lb-btn" id="lb-zoom-btn" onclick="toggleZoom()">Aproximar +</button>
@@ -136,12 +118,11 @@
     </div>
 
     <div class="lb-stage" id="lb-stage">
-      <img id="lb-img" src="" alt="Visualização ampliada">
+      <img id="lb-img" src="" alt="Visualização limpa">
     </div>
 
     <div class="lb-bottombar">
       <button class="lb-nav-btn" onclick="changeLbSlide(-1)">&#8592; Anterior</button>
-      <div class="lb-caption" id="lb-caption"></div>
       <button class="lb-nav-btn" onclick="changeLbSlide(1)">Próxima &#8594;</button>
     </div>
   </div>
